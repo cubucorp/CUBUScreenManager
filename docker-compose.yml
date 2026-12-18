@@ -1,0 +1,61 @@
+services:
+  cms-db:
+    image: mariadb:lts
+    container_name: cubu-cms-db
+    restart: always
+    environment:
+      MYSQL_DATABASE: cms
+      MYSQL_USER: daltonjav
+      MYSQL_PASSWORD: Lmasjp
+      MYSQL_ROOT_PASSWORD: Lmasjp
+      TZ: America/Guayaquil
+    volumes:
+      - /srv/dev-disk-by-uuid-64073ae0-64a9-4ea7-aac9-01c99045e4bb/docker/xibo/cms-db:/var/lib/mysql
+    networks:
+      - cubu_network
+
+  cms-xmr:
+    image: xibosignage/xibo-xmr:latest
+    container_name: cubu-cms-xmr
+    restart: always
+    networks:
+      - cubu_network
+
+  cms-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cubucorp/cubuscreenmanager:latest
+    container_name: cubu-cms-web
+    restart: always
+    ports:
+      - "9595:80"
+    environment:
+      MYSQL_HOST: cms-db
+      MYSQL_PORT: 3306
+      MYSQL_USER: daltonjav
+      MYSQL_PASSWORD: Lmasjp
+      MYSQL_DATABASE: cms
+      MYSQL_ATTR_SSL_CA: none
+      MYSQL_ATTR_SSL_VERIFY_SERVER_CERT: "true"
+      CMS_DATABASE_HOST: cms-db
+      CMS_DATABASE_USER: daltonjav
+      CMS_DATABASE_PASSWORD: Lmasjp
+      CMS_DATABASE_NAME: cms
+      CMS_XMR_HOST: cms-xmr
+      TZ: America/Guayaquil
+      PHP_POST_MAX_SIZE: 20G
+      PHP_UPLOAD_MAX_FILESIZE: 20G
+      PHP_MEMORY_LIMIT: 2G
+    volumes:
+      - /srv/dev-disk-by-uuid-64073ae0-64a9-4ea7-aac9-01c99045e4bb/docker/xibo/cms-library:/var/www/cms/library
+    networks:
+      - cubu_network
+    deploy:
+      resources:
+        limits:
+          memory: 2500M
+
+networks:
+  cubu_network:
+    driver: bridge
