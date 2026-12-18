@@ -15,7 +15,7 @@ services:
       - cubu_network
 
   cms-xmr:
-    image: xibosignage/xibo-xmr:latest
+    image: cubucorp/CUBUScreenManager:latest
     container_name: cubu-cms-xmr
     restart: always
     networks:
