@@ -245,7 +245,7 @@ the [developer docs](https://www.cubumkt.com/docs/developer/extend).
 
 # Contributing
 We would be delighted to accept contributions to the project - please refer to
-[CONTRIBUTING.md](https://github.com/xibosignage/xibo/blob/master/CONTRIBUTING.md) for further information.
+[CONTRIBUTING.md](https://github.com) for further information.
 
 # Sponsorship
 We've built commercial products and services on top of our open source project. If you want to support our work the
@@ -255,5 +255,5 @@ source either way!
 # Reporting Problems
 Support requests can be reported on the [Xibo Community Forum](https://community.cubumkt.com/c/dev). Verified, 
 re-producable bugs with this repository can be reported in 
-the [Xibo parent repository](https://github.com/xibosignage/xibo/issues).
+the [Xibo parent repository](https://github.com/).
 
