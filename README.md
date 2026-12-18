@@ -1,8 +1,8 @@
 <a href="https://www.cubumkt.com">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docker/brand/logo.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docker/brand/logo-dark.svg">
-    <img alt="Xibo Logo" src="docker/brand/logo-dark.svg" width="300">
+    <source media="(prefers-color-scheme: dark)" srcset="web/img/logo-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="web/img/logo.png">
+    <img alt="CUBU Screen Manager" src="web/img/logo.png" width="300">
   </picture>
 </a>
 
