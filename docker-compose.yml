@@ -23,9 +23,8 @@ services:
 
   cms-web:
     build:
-      context: .
+      context: /srv/dev-disk-by-uuid-64073ae0-64a9-4ea7-aac9-01c99045e4bb/docker/xibo/source_code
       dockerfile: Dockerfile
-    image: cubucorp/cubuscreenmanager:latest
     container_name: cubu-cms-web
     restart: always
     ports:
