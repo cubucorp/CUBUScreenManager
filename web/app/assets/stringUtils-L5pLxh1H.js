@@ -1,0 +1,1 @@
+function e(e){return e?new DOMParser().parseFromString(e,`text/html`).documentElement.textContent??``:``}function t(e){let t=e.match(/^(.*?)(?:\s\((\d+)\))?$/);return t?`${t[1]} (${t[2]?Number(t[2])+1:1})`:`${e} (1)`}function n(e){return e.replace(/[/\\:*?"<>|]/g,``).replace(/\s+/g,` `).trim().replace(/\.+$/,``).trim()}export{t as n,n as r,e as t};

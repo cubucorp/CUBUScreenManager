@@ -1,0 +1,1 @@
+var e=`var(--brand-primary)`,t=`var(--brand-accent)`;export{e as n,t};

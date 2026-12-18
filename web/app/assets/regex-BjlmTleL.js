@@ -1,0 +1,1 @@
+var e=e=>{try{return new RegExp(e),!0}catch{return!1}};export{e as t};

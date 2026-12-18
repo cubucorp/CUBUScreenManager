@@ -1,0 +1,1 @@
+import{t as e}from"./api-CxLOEmlI.js";async function t(t={start:0,length:10}){let{signal:n,...r}=t,i=await e.get(`/transition`,{params:r,signal:n}),a=i.data,o=i.headers[`x-total-count`];return{rows:a,totalCount:o?parseInt(o,10):0}}async function n(t,n){return(await e.put(`/transition/${t}`,n)).data.data}export{n,t};

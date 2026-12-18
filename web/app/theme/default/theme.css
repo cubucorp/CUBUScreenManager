@@ -1,0 +1,414 @@
+﻿/*
+ * CUBU SCREEN MANAGER - Tema Corporativo Oficial
+ * Copyright (C) 2026 CUBU MKT - www.cubumkt.com
+ * 
+ * Paleta Corporativa:
+ * Principal: #524689 | Botones: #312757 | Barras: #243C5F
+ * Detalles: #F28A00 | Fondo: #D9D9D9 | Login: #CAC8FA
+ */
+
+/* ========================================
+   VARIABLES CSS CORPORATIVAS CUBU
+   ======================================== */
+:root {
+  /* Colores de marca CUBU */
+  --cubu-primary: #524689;      /* Principal - Enlaces activos, focus */
+  --cubu-button: #312757;       /* Botones primarios */
+  --cubu-bar: #243C5F;          /* Barras: Header, Sidebar, Table headers */
+  --cubu-accent: #F28A00;       /* Acentos naranja: badges, progress, highlights */
+  --cubu-bg: #D9D9D9;           /* Fondo general de la aplicación */
+  --cubu-login-bg: #CAC8FA;     /* Fondo pantalla de login */
+  --cubu-text-dark: #1A1A2E;    /* Texto principal oscuro */
+  --cubu-text-light: #FFFFFF;   /* Texto sobre fondos oscuros */
+  --cubu-border: #B8B5D6;       /* Bordes sutiles */
+  --cubu-hover: #3D5A8A;        /* Hover derivado de barra */
+  --cubu-card-shadow: rgba(36, 60, 95, 0.08);
+  --cubu-login-shadow: rgba(36, 60, 95, 0.15);
+
+  /* Compatibilidad con variables originales del tema */
+  --color-primary: var(--cubu-primary);
+  --color-secondary: var(--cubu-accent);
+  --color-bg: var(--cubu-bg);
+  --color-text: var(--cubu-text-dark);
+}
+
+.theme-dark {
+  --color-primary: var(--cubu-primary);
+  --color-bg: #1A1A2E;
+  --color-text: #FFFFFF;
+}
+
+/* ========================================
+   RESET BASE GLOBAL
+   ======================================== */
+body {
+  background: var(--cubu-bg) !important;
+  color: var(--cubu-text-dark) !important;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* ========================================
+   1. HEADER / NAVBAR SUPERIOR
+   ======================================== */
+.navbar, .header, .top-bar, #header, header.navbar,
+.xibo-navbar, .main-header {
+  background: var(--cubu-bar) !important;
+  border-bottom: 3px solid var(--cubu-primary) !important;
+  box-shadow: 0 2px 8px var(--cubu-card-shadow);
+}
+
+.navbar-brand, .logo-text, .site-title, .brand-link {
+  color: var(--cubu-text-light) !important;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.navbar-nav .nav-link, .top-nav a, .header a,
+.main-header a, .user-menu a {
+  color: rgba(255,255,255,0.85) !important;
+  transition: color 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover, .navbar-nav .nav-link.active,
+.top-nav a:hover, .header a:hover, .user-menu a:hover {
+  color: var(--cubu-accent) !important;
+}
+
+/* ========================================
+   2. SIDEBAR / MENÚ LATERAL
+   ======================================== */
+.sidebar, .left-menu, #sidebar, .aside-menu,
+.xibo-sidebar, .main-sidebar, .control-sidebar {
+  background: var(--cubu-bar) !important;
+  border-right: 1px solid var(--cubu-primary) !important;
+  min-height: 100vh;
+}
+
+.sidebar .nav-link, .sidebar a, .menu-item a,
+.nav-sidebar .nav-link {
+  color: rgba(255,255,255,0.8) !important;
+  border-radius: 0 8px 8px 0;
+  margin: 2px 8px;
+  transition: all 0.2s ease;
+}
+
+.sidebar .nav-link:hover, .sidebar .nav-link.active,
+.menu-item.active a, .nav-sidebar .nav-link.active {
+  background: var(--cubu-hover) !important;
+  color: var(--cubu-text-light) !important;
+  border-left: 4px solid var(--cubu-accent) !important;
+}
+
+.sidebar .nav-icon { color: rgba(255,255,255,0.7) !important; }
+.sidebar .nav-link.active .nav-icon { color: var(--cubu-accent) !important; }
+
+/* ========================================
+   3. BOTONES PRIMARIOS Y SECUNDARIOS
+   ======================================== */
+.btn, button, input[type="submit"], input[type="button"] {
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-primary, .btn-success, .btn-main, button[type="submit"],
+.input-group .btn, .form-actions .btn:first-child,
+.xibo-btn-primary, .btn-primary-outline {
+  background: var(--cubu-button) !important;
+  border-color: var(--cubu-button) !important;
+  color: var(--cubu-text-light) !important;
+}
+
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active,
+.btn-primary:not(:disabled):not(.disabled):active {
+  background: var(--cubu-primary) !important;
+  border-color: var(--cubu-primary) !important;
+  box-shadow: 0 4px 12px rgba(49, 39, 87, 0.4) !important;
+  transform: translateY(-1px);
+}
+
+.btn-secondary, .btn-outline-primary, .btn-light {
+  background: transparent !important;
+  border-color: var(--cubu-primary) !important;
+  color: var(--cubu-primary) !important;
+}
+
+.btn-secondary:hover, .btn-outline-primary:hover {
+  background: var(--cubu-primary) !important;
+  color: var(--cubu-text-light) !important;
+}
+
+.btn-danger, .btn-delete { background: #C0392B !important; border-color: #C0392B !important; }
+.btn-warning { background: var(--cubu-accent) !important; border-color: var(--cubu-accent) !important; color: #FFFFFF !important; }
+
+/* Botones pequeños */
+.btn-sm, .btn-xs { padding: 0.25rem 0.5rem; font-size: 0.875rem; }
+
+/* ========================================
+   4. ACENTOS NARANJA (#F28A00)
+   ======================================== */
+a, .link, .text-link { color: var(--cubu-primary) !important; text-decoration: none; }
+a:hover, .link:hover { color: var(--cubu-accent) !important; text-decoration: underline; }
+
+.badge, .label, .tag, .status-badge {
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.badge-primary, .label-primary, .status-active, .tag-primary,
+.badge-info, .status-online { background: var(--cubu-accent) !important; color: var(--cubu-text-light) !important; }
+.badge-success, .status-published { background: var(--cubu-button) !important; color: var(--cubu-text-light) !important; }
+.badge-warning, .status-draft { background: var(--cubu-accent) !important; color: var(--cubu-text-light) !important; }
+.badge-danger, .status-error { background: #C0392B !important; color: var(--cubu-text-light) !important; }
+
+.progress-bar, .slider-track.active, .toggle-on,
+.progress .bar { background: var(--cubu-accent) !important; }
+
+/* Focus visible para accesibilidad */
+*:focus-visible {
+  outline: 2px solid var(--cubu-accent) !important;
+  outline-offset: 2px;
+}
+
+/* ========================================
+   5. TARJETAS / CARDS / CONTENEDORES
+   ======================================== */
+.card, .panel, .box, .widget, .content-card,
+.panel-default, .panel-primary, .widget-box {
+  background: #FFFFFF !important;
+  border: 1px solid var(--cubu-border) !important;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px var(--cubu-card-shadow) !important;
+  overflow: hidden;
+}
+
+.card-header, .panel-heading, .widget-header,
+.box-header, .card-head {
+  background: linear-gradient(135deg, var(--cubu-bar), var(--cubu-primary)) !important;
+  color: var(--cubu-text-light) !important;
+  border-bottom: 2px solid var(--cubu-accent) !important;
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+}
+
+.card-body, .panel-body, .widget-body { padding: 1.25rem; }
+.card-footer, .panel-footer { background: #FAFAFC !important; border-top: 1px solid var(--cubu-border); }
+
+/* ========================================
+   6. FORMULARIOS E INPUTS
+   ======================================== */
+.form-control, .form-select,
+input[type="text"], input[type="email"], input[type="password"],
+input[type="number"], input[type="url"], input[type="search"],
+select, textarea {
+  background: #FFFFFF !important;
+  border: 1px solid var(--cubu-border) !important;
+  border-radius: 6px;
+  color: var(--cubu-text-dark) !important;
+  padding: 0.625rem 0.875rem;
+  transition: all 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus,
+input:focus, select:focus, textarea:focus {
+  border-color: var(--cubu-primary) !important;
+  box-shadow: 0 0 0 3px rgba(82, 70, 137, 0.2) !important;
+  outline: none;
+}
+
+.form-label, label { color: var(--cubu-text-dark) !important; font-weight: 500; }
+.form-text, .help-text { color: #6C757D !important; font-size: 0.875rem; }
+
+.input-group-text { background: var(--cubu-bg) !important; border-color: var(--cubu-border) !important; color: var(--cubu-text-dark); }
+
+/* Checkbox / Radio personalizados */
+.form-check-input:checked { background: var(--cubu-primary) !important; border-color: var(--cubu-primary) !important; }
+.form-check-input:focus { box-shadow: 0 0 0 3px rgba(82, 70, 137, 0.2); }
+
+/* ========================================
+   7. TABLAS / DATAGRID
+   ======================================== */
+.table, .datagrid, .grid-table, .data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #FFFFFF;
+}
+
+.table thead th, .datagrid-header th, .grid-header th,
+.table thead td { 
+  background: var(--cubu-bar) !important;
+  color: var(--cubu-text-light) !important;
+  border-bottom: 2px solid var(--cubu-primary) !important;
+  padding: 0.875rem 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+}
+
+.table tbody td, .datagrid-body td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--cubu-border);
+  vertical-align: middle;
+}
+
+.table tbody tr:hover { background: rgba(82, 70, 137, 0.04) !important; }
+.table-striped tbody tr:nth-of-type(odd) { background: rgba(202, 200, 250, 0.25) !important; }
+.table-hover tbody tr:hover { background: rgba(82, 70, 137, 0.06) !important; }
+
+/* ========================================
+   8. PANTALLA DE LOGIN - Fondo #CAC8FA
+   ======================================== */
+.login-page, .login-container, #login, .auth-page,
+body.login, body.auth-page, .login-wrapper {
+  background: var(--cubu-login-bg) !important;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.login-box, .login-form, .auth-card, .card-login {
+  background: #FFFFFF !important;
+  border: 1px solid var(--cubu-border) !important;
+  border-radius: 16px;
+  box-shadow: 0 16px 48px var(--cubu-login-shadow) !important;
+  padding: 2.5rem;
+  max-width: 420px;
+  width: 100%;
+}
+
+.login-box .logo, .login-header, .login-title {
+  color: var(--cubu-bar) !important;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.login-box .logo img, .login-logo { max-height: 80px; margin-bottom: 1rem; }
+
+.login-box .btn-primary { width: 100%; padding: 0.875rem; font-size: 1rem; }
+.login-box .btn-primary:hover { background: var(--cubu-primary) !important; }
+
+.login-links a { color: var(--cubu-primary) !important; }
+.login-links a:hover { color: var(--cubu-accent) !important; }
+
+/* ========================================
+   9. ALERTAS / NOTIFICACIONES / TOASTS
+   ======================================== */
+.alert, .notification, .toast, .flash-message {
+  border-radius: 8px;
+  border: 1px solid;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.alert-success, .toast-success, .notification.success,
+.alert-info, .toast-info, .notification.info {
+  background: rgba(82, 70, 137, 0.1) !important;
+  border-color: var(--cubu-primary) !important;
+  color: var(--cubu-primary) !important;
+}
+
+.alert-warning, .toast-warning, .notification.warning {
+  background: rgba(242, 138, 0, 0.1) !important;
+  border-color: var(--cubu-accent) !important;
+  color: #8B4513 !important;
+}
+
+.alert-danger, .toast-error, .notification.error {
+  background: rgba(192, 57, 43, 0.1) !important;
+  border-color: #C0392B !important;
+  color: #C0392B !important;
+}
+
+.alert .close, .toast .close { color: inherit; opacity: 0.7; }
+.alert .close:hover, .toast .close:hover { opacity: 1; }
+
+/* ========================================
+   10. MODALES / DROPDOWNS / POPOVERS
+   ======================================== */
+.modal-content, .dropdown-menu, .popover, .tooltip-inner {
+  background: #FFFFFF !important;
+  border: 1px solid var(--cubu-border) !important;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(36, 60, 95, 0.15) !important;
+}
+
+.modal-header { border-bottom: 1px solid var(--cubu-border) !important; background: var(--cubu-bg); border-radius: 10px 10px 0 0; }
+.modal-footer { border-top: 1px solid var(--cubu-border) !important; background: var(--cubu-bg); border-radius: 0 0 10px 10px; }
+
+.dropdown-item:hover, .dropdown-item:focus {
+  background: var(--cubu-hover) !important;
+  color: var(--cubu-text-light) !important;
+}
+
+.tooltip-inner { background: var(--cubu-bar) !important; color: var(--cubu-text-light) !important; }
+.bs-tooltip-auto[x-placement^=top] .arrow::before { border-top-color: var(--cubu-bar) !important; }
+
+/* ========================================
+   11. PAGINACIÓN
+   ======================================== */
+.pagination .page-link { color: var(--cubu-primary) !important; border-color: var(--cubu-border) !important; }
+.pagination .page-item.active .page-link {
+  background: var(--cubu-button) !important;
+  border-color: var(--cubu-button) !important;
+  color: var(--cubu-text-light) !important;
+}
+.pagination .page-link:hover { background: var(--cubu-hover) !important; color: var(--cubu-text-light) !important; }
+
+/* ========================================
+   12. SCROLLBAR PERSONALIZADO
+   ======================================== */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--cubu-bg); }
+::-webkit-scrollbar-thumb { background: var(--cubu-primary); border-radius: 4px; border: 2px solid var(--cubu-bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--cubu-button); }
+::-webkit-scrollbar-corner { background: var(--cubu-bg); }
+
+/* Firefox */
+* { scrollbar-width: thin; scrollbar-color: var(--cubu-primary) var(--cubu-bg); }
+
+/* ========================================
+   13. UTILIDADES DE CLASE CUBU
+   ======================================== */
+.bg-cubu-primary { background: var(--cubu-primary) !important; }
+.bg-cubu-button { background: var(--cubu-button) !important; }
+.bg-cubu-bar { background: var(--cubu-bar) !important; }
+.bg-cubu-accent { background: var(--cubu-accent) !important; }
+.bg-cubu-bg { background: var(--cubu-bg) !important; }
+.bg-cubu-login { background: var(--cubu-login-bg) !important; }
+
+.text-cubu-primary { color: var(--cubu-primary) !important; }
+.text-cubu-accent { color: var(--cubu-accent) !important; }
+.text-cubu-light { color: var(--cubu-text-light) !important; }
+.text-cubu-dark { color: var(--cubu-text-dark) !important; }
+
+.border-cubu-primary { border-color: var(--cubu-primary) !important; }
+.border-cubu-accent { border-color: var(--cubu-accent) !important; }
+.border-cubu-bar { border-color: var(--cubu-bar) !important; }
+
+.shadow-cubu { box-shadow: 0 4px 16px var(--cubu-card-shadow) !important; }
+.shadow-cubu-lg { box-shadow: 0 12px 40px var(--cubu-login-shadow) !important; }
+
+.rounded-cubu { border-radius: 10px !important; }
+.rounded-cubu-lg { border-radius: 16px !important; }
+
+/* ========================================
+   14. RESPONSIVE AJUSTES
+   ======================================== */
+@media (max-width: 768px) {
+  .sidebar { position: fixed; z-index: 1050; width: 280px; transform: translateX(-100%); transition: transform 0.3s ease; }
+  .sidebar.show { transform: translateX(0); }
+  .login-box { margin: 1rem; padding: 1.5rem; border-radius: 12px; }
+  .card-header { padding: 0.75rem 1rem; }
+}
+
+/* ========================================
+   15. PRINT STYLES
+   ======================================== */
+@media print {
+  .navbar, .sidebar, .btn, .no-print { display: none !important; }
+  body { background: white !important; color: black !important; }
+  .card { box-shadow: none !important; border: 1px solid #ddd !important; }
+}

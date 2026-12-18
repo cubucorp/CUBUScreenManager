@@ -1,0 +1,1 @@
+import{i as e}from"./date-Dp0lQAYY.js";function t(t){if(t.startsWith(`range:`)){let[n,r]=t.replace(`range:`,``).split(`|`),[i,a]=n?.split(`T`)??[],[o,s]=r?.split(`T`)??[];return{fromDt:e(i,`start`),toDt:e(o,`end`),fromDtTime:a,toDtTime:s}}return t?{reportFilter:t}:{}}export{t};

@@ -1,0 +1,1 @@
+import{t as e}from"./api-CxLOEmlI.js";var t=async t=>(await e.get(`/report/available`,{headers:{"X-Requested-With":`XMLHttpRequest`},signal:t})).data.availableReports,n=async(t,n)=>(await e.get(`/stats/export/count`,{params:t,signal:n})).data;export{t as n,n as t};

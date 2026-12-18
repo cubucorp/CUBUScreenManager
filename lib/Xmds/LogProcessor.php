@@ -1,0 +1,117 @@
+<?php
+/*
+ * Copyright (C) 2024 CUBU Signage Ltd
+ *
+ * CUBU - Digital Signage - https://CUBUsignage.com
+ *
+ * This file is part of CUBU.
+ *
+ * CUBU is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * any later version.
+ *
+ * CUBU is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with CUBU.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+
+namespace CUBU\Xmds;
+
+use Monolog\Logger;
+use Monolog\LogRecord;
+use CUBU\Helper\DatabaseLogHandler;
+
+/**
+ * Class LogProcessor
+ * @package CUBU\Xmds
+ */
+class LogProcessor
+{
+    /** @var  Logger */
+    private $log;
+    private $displayId;
+    private $route;
+    private $method;
+    private $uid;
+
+    /**
+     * Log Processor
+     * @param Logger $log
+     * @param $uid
+     * @param string $method
+     */
+    public function __construct($log, $uid, $method = 'POST')
+    {
+        $this->log = $log;
+        $this->uid = $uid;
+        $this->method = $method;
+    }
+
+    /**
+     * @param $route
+     */
+    public function setRoute($route)
+    {
+        $this->route = $route;
+    }
+
+    /**
+     * @param int $displayId
+     * @param bool $isAuditing
+     */
+    public function setDisplay($displayId, $isAuditing)
+    {
+        if ($isAuditing) {
+            foreach ($this->log->getHandlers() as $handler) {
+                if ($handler instanceof DatabaseLogHandler) {
+                    $handler->setLevel(\CUBU\Service\LogService::resolveLogLevel('debug'));
+                }
+            }
+        }
+
+        $this->displayId = $displayId;
+    }
+
+    /**
+     * Get Log Level
+     * @return int
+     */
+    public function getLevel()
+    {
+        $level = Logger::ERROR;
+
+        foreach ($this->log->getHandlers() as $handler) {
+            if ($handler instanceof DatabaseLogHandler) {
+                $level = $handler->getLevel()->value;
+            } else {
+                $this->log->error('Log level not set in DatabaseLogHandler');
+            }
+        }
+
+        return $level;
+    }
+
+    /**
+     * Get UID
+     * @return string
+     */
+    public function getUid()
+    {
+        return $this->uid;
+    }
+
+    public function __invoke(LogRecord $record): LogRecord
+    {
+        $record['extra']['displayId'] = $this->displayId;
+        $record['extra']['route'] = $this->route;
+        $record['extra']['method'] = $this->method;
+
+        return $record;
+    }
+}

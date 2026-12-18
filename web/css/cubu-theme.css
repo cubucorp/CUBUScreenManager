@@ -1,0 +1,118 @@
+﻿/* ========================================
+   CUBU SCREEN MANAGER - TEMA CORPORATIVO v2.0
+   Principal: #524689 | Botones: #312757 | Barras: #243C5F
+   Detalles: #F28A00 | Fondo: #D9D9D9 | Login: #CAC8FA
+   ======================================== */
+
+:root {
+  --cubu-primary: #524689;
+  --cubu-button: #312757;
+  --cubu-bar: #243C5F;
+  --cubu-accent: #F28A00;
+  --cubu-bg: #D9D9D9;
+  --cubu-login-bg: #CAC8FA;
+  --cubu-text-dark: #1A1A2E;
+  --cubu-text-light: #FFFFFF;
+  --cubu-border: #B8B5D6;
+  --cubu-hover: #3D5A8A;
+}
+
+body { background: var(--cubu-bg) !important; color: var(--cubu-text-dark) !important; }
+
+.navbar, .header, .top-bar, #header, header.navbar, .xibo-navbar {
+  background: var(--cubu-bar) !important;
+  border-bottom: 3px solid var(--cubu-primary) !important;
+}
+.navbar-brand, .logo-text, .site-title { color: var(--cubu-text-light) !important; }
+.navbar-nav .nav-link, .top-nav a, .header a { color: rgba(255,255,255,0.85) !important; }
+.navbar-nav .nav-link:hover, .navbar-nav .nav-link.active, .top-nav a:hover { color: var(--cubu-accent) !important; }
+
+.sidebar, .left-menu, #sidebar, .aside-menu, .xibo-sidebar {
+  background: var(--cubu-bar) !important;
+  border-right: 1px solid var(--cubu-primary) !important;
+}
+.sidebar .nav-link, .sidebar a, .menu-item a { color: rgba(255,255,255,0.8) !important; }
+.sidebar .nav-link:hover, .sidebar .nav-link.active, .menu-item.active a {
+  background: var(--cubu-hover) !important;
+  color: var(--cubu-text-light) !important;
+  border-left: 4px solid var(--cubu-accent) !important;
+}
+
+.btn-primary, .btn-success, .btn-main, button[type="submit"],
+.input-group .btn, .form-actions .btn:first-child, .xibo-btn-primary {
+  background: var(--cubu-button) !important;
+  border-color: var(--cubu-button) !important;
+  color: var(--cubu-text-light) !important;
+  transition: all 0.2s ease;
+}
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+  background: var(--cubu-primary) !important;
+  border-color: var(--cubu-primary) !important;
+  box-shadow: 0 4px 12px rgba(49, 39, 87, 0.4) !important;
+  transform: translateY(-1px);
+}
+.btn-secondary, .btn-outline-primary { border-color: var(--cubu-primary) !important; color: var(--cubu-primary) !important; }
+.btn-secondary:hover, .btn-outline-primary:hover { background: var(--cubu-primary) !important; color: var(--cubu-text-light) !important; }
+
+a, .link { color: var(--cubu-primary) !important; }
+a:hover, .link:hover { color: var(--cubu-accent) !important; }
+.badge-primary, .label-primary, .status-active, .tag-primary { background: var(--cubu-accent) !important; color: var(--cubu-text-light) !important; }
+.progress-bar, .slider-track.active, .toggle-on { background: var(--cubu-accent) !important; }
+*:focus-visible { outline: 2px solid var(--cubu-accent) !important; outline-offset: 2px; }
+
+.card, .panel, .box, .widget, .content-card {
+  background: #FFFFFF !important;
+  border: 1px solid var(--cubu-border) !important;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(36, 60, 95, 0.08) !important;
+}
+.card-header, .panel-heading {
+  background: linear-gradient(135deg, var(--cubu-bar), var(--cubu-primary)) !important;
+  color: var(--cubu-text-light) !important;
+  border-bottom: 2px solid var(--cubu-accent) !important;
+}
+
+.form-control, input[type="text"], input[type="email"], input[type="password"], select, textarea {
+  border: 1px solid var(--cubu-border) !important; border-radius: 6px;
+}
+.form-control:focus, input:focus, select:focus {
+  border-color: var(--cubu-primary) !important;
+  box-shadow: 0 0 0 3px rgba(82, 70, 137, 0.2) !important;
+}
+
+.table thead th, .datagrid-header, .grid-header {
+  background: var(--cubu-bar) !important;
+  color: var(--cubu-text-light) !important;
+  border-bottom: 2px solid var(--cubu-primary) !important;
+}
+.table tbody tr:hover { background: rgba(82, 70, 137, 0.05) !important; }
+.table-striped tbody tr:nth-of-type(odd) { background: rgba(202, 200, 250, 0.3) !important; }
+
+.login-page, .login-container, #login, .auth-page, body.login {
+  background: var(--cubu-login-bg) !important; min-height: 100vh;
+}
+.login-box, .login-form, .auth-card {
+  background: #FFFFFF !important;
+  border: 1px solid var(--cubu-border) !important;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(36, 60, 95, 0.15) !important;
+}
+.login-box .logo, .login-header { color: var(--cubu-bar) !important; }
+.login-box .btn-primary { background: var(--cubu-button) !important; }
+.login-box .btn-primary:hover { background: var(--cubu-primary) !important; }
+
+.alert-success, .toast-success, .notification.success { background: rgba(49, 39, 87, 0.1) !important; border-color: var(--cubu-button) !important; color: var(--cubu-button) !important; }
+.alert-info, .toast-info { background: rgba(82, 70, 137, 0.1) !important; border-color: var(--cubu-primary) !important; color: var(--cubu-primary) !important; }
+.alert-warning { background: rgba(242, 138, 0, 0.1) !important; border-color: var(--cubu-accent) !important; color: #8B4513 !important; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--cubu-bg); }
+::-webkit-scrollbar-thumb { background: var(--cubu-primary); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--cubu-button); }
+
+.bg-cubu-bar { background: var(--cubu-bar) !important; }
+.bg-cubu-primary { background: var(--cubu-primary) !important; }
+.bg-cubu-button { background: var(--cubu-button) !important; }
+.bg-cubu-accent { background: var(--cubu-accent) !important; }
+.text-cubu-accent { color: var(--cubu-accent) !important; }
+.border-cubu-accent { border-color: var(--cubu-accent) !important; }

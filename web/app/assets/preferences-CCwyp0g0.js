@@ -1,0 +1,1 @@
+function e(e,t){return e==null?t:e===!0||e===1||e===`1`}export{e as t};

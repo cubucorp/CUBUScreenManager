@@ -1,0 +1,1 @@
+import{n as e}from"./axios-LZR4FBHS.js";function t(t){return e(t)&&t.response?.status===404}export{t};
